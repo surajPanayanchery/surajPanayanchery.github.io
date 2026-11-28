@@ -1,17 +1,20 @@
 :root {
-  color-scheme: light;
-  --paper: #faf9f5;
-  --sidebar: #eef0e8;
-  --panel: #f5f5ef;
-  --ink: #202522;
-  --muted: #535a54;
-  --accent: #245545;
-  --rule: #d5d8ce;
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f5, #161b18);
+  --sidebar: light-dark(#eef0e8, #202823);
+  --panel: light-dark(#f5f5ef, #212925);
+  --ink: light-dark(#202522, #e9eee8);
+  --muted: light-dark(#535a54, #b7c3b9);
+  --accent: light-dark(#245545, #a6d5bc);
+  --rule: light-dark(#d5d8ce, #46564b);
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-family: var(--sans);
   color: var(--ink);
   background: var(--paper);
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-size: 1rem; line-height: 1.65; }
@@ -32,6 +35,33 @@ section, footer { scroll-margin-top: 1.5rem; }
 }
 
 .skip:focus { transform: translateY(0); }
+
+.theme-toggle {
+  position: absolute;
+  z-index: 1;
+  top: 0.65rem;
+  right: 0.9rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  font: 1.25rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { color: var(--ink); background: var(--panel); }
+
+.theme-toggle span:empty {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: radial-gradient(circle at 72% 25%, transparent 42%, var(--ink) 46%);
+}
 
 .layout {
   display: grid;
@@ -61,6 +91,7 @@ section, footer { scroll-margin-top: 1.5rem; }
 .sidebar nav a { color: var(--ink); text-decoration: none; }
 .sidebar nav a:hover, .sidebar nav a:focus-visible { background: var(--paper); }
 .sidebar-links { padding-top: 0.8rem; border-top: 1px solid var(--rule); }
+
 
 main { min-width: 0; width: 100%; max-width: 67rem; padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 5rem) 3rem; }
 .intro { padding-bottom: 1.65rem; }
@@ -113,9 +144,9 @@ footer a { overflow-wrap: anywhere; }
 }
 
 @media print {
-  :root { background: white; color: black; }
+  :root, :root[data-theme] { color-scheme: light; background: white; color: black; }
   .layout { display: block; }
-  .sidebar, .skip { display: none; }
+  .sidebar, .skip, .theme-toggle { display: none; }
   main { padding: 0; }
   .intro { padding-bottom: 1rem; }
   h1 { font-size: 1.75rem; }
