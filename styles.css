@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --sidebar: #eef0e8;
+  --panel: #f5f5ef;
+  --ink: #202522;
+  --muted: #535a54;
+  --accent: #245545;
+  --rule: #d5d8ce;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.65; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+section, footer { scroll-margin-top: 1.5rem; }
+
+.skip {
+  position: fixed;
+  z-index: 2;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip:focus { transform: translateY(0); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: auto;
+  padding: 2.5rem 1.5rem;
+  background: var(--sidebar);
+  border-inline-end: 1px solid var(--rule);
+}
+
+.wordmark { align-self: flex-start; color: var(--ink); font-size: 1.85rem; font-weight: 700; text-decoration: none; }
+.sidebar-role { color: var(--muted); font: 0.875rem/1.5 var(--sans); }
+.sidebar nav, .sidebar-links { display: grid; gap: 0.15rem; font: 0.9375rem/1.45 var(--sans); }
+.sidebar nav { margin-block: 1.6rem; }
+.sidebar nav a, .sidebar-links a { padding: 0.45rem 0.5rem; border-radius: 0.2rem; }
+.sidebar nav a { color: var(--ink); text-decoration: none; }
+.sidebar nav a:hover, .sidebar nav a:focus-visible { background: var(--paper); }
+.sidebar-links { padding-top: 0.8rem; border-top: 1px solid var(--rule); }
+
+main { min-width: 0; width: 100%; max-width: 67rem; padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 5rem) 3rem; }
+.intro { padding-bottom: 1.65rem; }
+h1 { margin-bottom: 0.55rem; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -0.025em; }
+.intro p { max-width: 46rem; }
+main section + section, main footer { padding-block: 1.65rem 2rem; border-top: 1px solid var(--rule); }
+h2 { margin-bottom: 1rem; color: var(--accent); font-size: 1.75rem; line-height: 1.25; }
+h3 { font-size: 1.35rem; line-height: 1.25; }
+
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline-entry { display: grid; grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; gap: 0.35rem 1rem; }
+.timeline-entry + .timeline-entry { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.date { color: var(--muted); font: 0.875rem/1.5 var(--sans); }
+.position { margin-top: 0.2rem; color: var(--muted); font-style: italic; }
+article ul { margin: 0.55rem 0 0; padding-inline-start: 1.15rem; }
+article li + li { margin-top: 0.28rem; }
+article li::marker { color: var(--accent); }
+
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.skills div { padding: 0.8rem 1rem; border: 1px solid var(--rule); border-radius: 0.25rem; background: var(--panel); }
+.skills dt { font-weight: 700; }
+.skills dd { margin-top: 0.22rem; }
+.education h3 + p { margin-top: 0.3rem; }
+footer a { overflow-wrap: anywhere; }
+
+@media (max-width: 64rem) {
+  .timeline-entry { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 48rem) {
+  .layout { display: block; }
+  .sidebar {
+    position: static;
+    min-height: auto;
+    max-height: none;
+    padding: 1rem 1.5rem;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sidebar nav, .sidebar-links { display: flex; flex-wrap: wrap; column-gap: 0.75rem; }
+  .sidebar nav { margin-block: 0.65rem 0; }
+  .sidebar nav a, .sidebar-links a { padding: 0.3rem 0; }
+  .sidebar-links { margin-top: 0.45rem; padding-top: 0.35rem; }
+}
+
+@media (max-width: 34rem) {
+  .sidebar, main { padding-inline: 1rem; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  :root { background: white; color: black; }
+  .layout { display: block; }
+  .sidebar, .skip { display: none; }
+  main { padding: 0; }
+  .intro { padding-bottom: 1rem; }
+  h1 { font-size: 1.75rem; }
+  main section + section, main footer { padding-block: 0.75rem; }
+  .timeline-entry { break-inside: avoid; }
+}
